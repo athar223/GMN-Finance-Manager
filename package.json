@@ -1,0 +1,62 @@
+{
+  "name": "gmn-salary-expense-manager",
+  "version": "1.0.0",
+  "description": "Gilgit Media Network - Salary & Expense Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start-win": "set ELECTRON_RUN_AS_NODE= && electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "author": "Muhammad Athar",
+  "license": "MIT",
+  "build": {
+    "appId": "com.gmn.salary-expense-manager",
+    "productName": "GMN Finance Manager",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "database.js",
+      "index.html",
+      "app.js",
+      "styles.css",
+      "assets/**/*",
+      "tabler-1.2.0/dashboard/dist/**/*",
+      "node_modules/**/*",
+      "!node_modules/electron/**",
+      "!node_modules/electron-builder/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerHeaderIcon": "assets/icon.png",
+      "shortcutName": "GMN Finance Manager",
+      "uninstallDisplayName": "GMN Finance Manager"
+    }
+  },
+  "dependencies": {
+    "sql.js": "^1.11.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^26.8.1",
+    "electron-packager": "^17.1.2"
+  }
+}
